@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Light theme based on provided palette */
+  --background: #FFFFFF; /* White */
+  --foreground: #000000; /* Black */
+
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+
+  --primary: #485C11; /* Deep Olive */
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #DFECC6; /* Light Mint */
+  --secondary-foreground: #000000; /* Black */
+
+  --muted: #DFECC6; /* Light Mint as subtle backgrounds */
+  --muted-foreground: #929292; /* Gray */
+
+  --accent: #000000; /* Black */
+  --accent-foreground: #000000;
+
+  --destructive: #C0392B; /* fallback red for destructive */
+  --border: #929292; /* Gray */
+  --input: #929292; /* Gray */
+  --ring: #929292; /* Gray */
+
+  /* Optional brand tints for charts/sidebar */
+  --chart-1: #8E9C78; /* Olive Green */
+  --chart-2: #DFECC6; /* Light Mint */
+  --chart-3: #000000; /* Black */
+  --chart-4: #485C11; /* Deep Olive */
+  --chart-5: #929292; /* Gray */
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #485C11;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DFECC6;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #929292;
+  --sidebar-ring: #929292;
+}
+
+.dark {
+  /* Dark theme inversion using palette */
+  --background: #000000; /* Black */
+  --foreground: #FFFFFF; /* White */
+
+  --card: #0A0A0A;
+  --card-foreground: #FFFFFF;
+
+  --popover: #0A0A0A;
+  --popover-foreground: #FFFFFF;
+
+  --primary: #8E9C78; /* Olive Green pops on dark */
+  --primary-foreground: #000000;
+
+  --secondary: #485C11; /* Deep Olive blocks */
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #111111;
+  --muted-foreground: #DFECC6; /* Light Mint text for muted */
+
+  --accent: #000000; /* Black */
+  --accent-foreground: #000000;
+
+  --destructive: #E74C3C;
+  --border: #1F1F1F;
+  --input: #1F1F1F;
+  --ring: #8E9C78; /* Olive ring */
+
+  --chart-1: #8E9C78;
+  --chart-2: #DFECC6;
+  --chart-3: #000000;
+  --chart-4: #485C11;
+  --chart-5: #929292;
+
+  --sidebar: #0A0A0A;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #8E9C78;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #111111;
+  --sidebar-accent-foreground: #DFECC6;
+  --sidebar-border: #1F1F1F;
+  --sidebar-ring: #8E9C78;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
